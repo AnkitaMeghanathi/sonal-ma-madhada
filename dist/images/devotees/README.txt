@@ -1,0 +1,1 @@
+Add permission-cleared real photographs of devotees here as 01-authentic-devotees.jpg.

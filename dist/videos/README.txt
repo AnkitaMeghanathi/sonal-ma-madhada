@@ -1,0 +1,1 @@
+Optional: add licensed, authentic temple or celebration video footage. Keep files compressed and provide poster images.

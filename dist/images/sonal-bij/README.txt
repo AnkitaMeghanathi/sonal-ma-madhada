@@ -1,0 +1,1 @@
+Add authentic Sonal Bij celebration photography here as 01-real-sonal-bij-celebration.jpg.

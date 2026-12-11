@@ -1,0 +1,1 @@
+Add authentic, permission-cleared photos here. Required file: 01-madhada-landscape.jpg and 02-temple-exterior.jpg. Do not use generated temple images.

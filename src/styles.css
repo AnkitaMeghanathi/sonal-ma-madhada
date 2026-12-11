@@ -1,0 +1,668 @@
+:root {
+  --wine-deep: #120407;
+  --wine-maroon: #26080f;
+  --wine-rich: #3b0d17;
+  --gold-antique: #cfa252;
+  --gold-bright: #f4da98;
+  --gold-dim: rgba(207, 162, 82, 0.3);
+  --ivory: #f7ecd7;
+  --ivory-soft: #dbc7a7;
+  --vermilion: #bc3a22;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-gu: 'Noto Serif Gujarati', 'Noto Sans Gujarati', serif;
+  --font-gu-sans: 'Noto Sans Gujarati', sans-serif;
+
+  color: var(--ivory);
+  background: var(--wine-deep);
+  font-family: var(--font-serif);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #090204;
+  color: var(--ivory);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  display: block;
+}
+
+/* =========================================================
+   DESKTOP THEATER & 9:16 REEL STAGE
+   ========================================================= */
+.reel-cinema-viewport {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #080203;
+}
+
+.desktop-ambient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(72, 16, 28, 0.55) 0%, rgba(18, 4, 7, 0.92) 56%, #060102 100%);
+  pointer-events: none;
+}
+
+.film-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+
+.reel-stage {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--wine-deep);
+  isolation: isolate;
+}
+
+@media (min-width: 600px) {
+  .reel-stage {
+    height: min(92svh, 880px);
+    width: auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 18px;
+    border: 1px solid rgba(207, 162, 82, 0.36);
+    box-shadow:
+      0 32px 96px rgba(0, 0, 0, 0.88),
+      0 0 80px rgba(72, 16, 28, 0.38);
+  }
+}
+
+/* Progress Hairline & Minimal Top Controls */
+.reel-progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 40;
+  background: rgba(247, 236, 215, 0.14);
+}
+
+.reel-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--vermilion), var(--gold-bright));
+}
+
+.reel-top-bar {
+  position: absolute;
+  top: max(env(safe-area-inset-top), 14px);
+  left: 16px;
+  right: 16px;
+  z-index: 38;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.reel-scene-tag {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(244, 218, 152, 0.72);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+}
+
+.reel-top-actions {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.reel-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(207, 162, 82, 0.38);
+  background: rgba(18, 4, 7, 0.56);
+  color: var(--ivory);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.reel-icon-btn:hover,
+.reel-icon-btn.is-active {
+  background: var(--gold-antique);
+  border-color: var(--gold-bright);
+  color: #160408;
+}
+
+/* Shared Scene & Mobile Safe Area */
+.reel-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.safe-area {
+  position: relative;
+  z-index: 12;
+  width: 100%;
+  height: 100%;
+  padding: max(env(safe-area-inset-top), 64px) 24px max(env(safe-area-inset-bottom), 52px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+   SCENE 1 — THE SACRED DETAIL (TEMPLE BELL MACRO)
+   ========================================================= */
+.scene1-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, #290910 0%, #100305 56%, #050102 100%);
+}
+
+.scene1-safe {
+  justify-content: center;
+  gap: 28px;
+  perspective: 900px;
+}
+
+.scene1-bell-wrap {
+  width: min(62%, 230px);
+  will-change: transform;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.85));
+}
+
+.macro-bell-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.scene1-text {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-gu);
+  font-weight: 500;
+  font-size: clamp(23px, 5.6vw, 31px);
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--gold-bright);
+  text-shadow: 0 4px 26px rgba(0, 0, 0, 0.9);
+}
+
+/* =========================================================
+   SCENE 2 — THE DIVINE REVEAL (RED & GOLD WINDOW -> TEMPLE)
+   ========================================================= */
+.scene2-temple-mask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #140407;
+}
+
+.scene2-temple-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  will-change: transform;
+}
+
+.scene2-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(16, 4, 7, 0.56) 0%, rgba(16, 4, 7, 0.08) 38%, rgba(16, 4, 7, 0.25) 68%, rgba(14, 3, 6, 0.88) 100%),
+    radial-gradient(circle at 50% 30%, rgba(244, 218, 152, 0.14), transparent 58%);
+}
+
+/* 3D Ornamental Red & Gold Window Shutters */
+.sacred-window-rig {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  perspective: 1200px;
+  pointer-events: none;
+}
+
+.window-door {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(160deg, #5c1317 0%, #2d070c 55%, #160306 100%);
+  border: 2px solid var(--gold-antique);
+  padding: 18px 12px;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.65);
+}
+
+.window-door-left {
+  transform-origin: left center;
+  border-right-width: 1px;
+}
+
+.window-door-right {
+  transform-origin: right center;
+  border-left-width: 1px;
+}
+
+.door-panel {
+  width: 100%;
+  height: 82%;
+  border: 1px solid rgba(244, 218, 152, 0.45);
+  background:
+    linear-gradient(180deg, rgba(188, 58, 34, 0.28), rgba(26, 5, 9, 0.52));
+  display: grid;
+  place-items: center;
+}
+
+.door-medallion {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-bright);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  color: var(--gold-bright);
+  background: rgba(18, 4, 7, 0.6);
+}
+
+.window-arch-crown {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 84%;
+  pointer-events: none;
+}
+
+.arch-crown-svg {
+  width: 100%;
+  height: auto;
+}
+
+.scene2-safe {
+  justify-content: flex-end;
+  padding-bottom: max(env(safe-area-inset-bottom), 68px);
+}
+
+.scene2-text {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-gu);
+  font-weight: 600;
+  font-size: clamp(32px, 7.6vw, 44px);
+  line-height: 1.4;
+  color: var(--ivory);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.9);
+}
+
+/* =========================================================
+   SCENE 3 — A MOMENT OF DEVOTION (DIYA MATCH CUT -> MAA)
+   ========================================================= */
+.scene3-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 44%, #330b13 0%, #140407 62%, #080203 100%);
+}
+
+.matchcut-diya-wrap {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 112px;
+  transform: translate(-50%, -50%);
+  z-index: 16;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+
+.matchcut-glow {
+  position: absolute;
+  inset: -28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 193, 85, 0.45), rgba(207, 75, 31, 0.14) 55%, transparent 74%);
+  filter: blur(14px);
+}
+
+.matchcut-flame-svg {
+  width: 100%;
+  height: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.scene3-safe {
+  justify-content: center;
+  gap: 28px;
+}
+
+.maa-radial-reveal {
+  position: relative;
+  width: min(80%, 300px);
+  display: grid;
+  place-items: center;
+}
+
+.maa-halo-glow {
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244, 218, 152, 0.34) 0%, rgba(207, 162, 82, 0.1) 50%, transparent 72%);
+  filter: blur(18px);
+}
+
+.maa-gold-mat {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 12px;
+  background: linear-gradient(145deg, #4b2a17, #1b0908 52%, #3d2011);
+  border: 2px solid var(--gold-antique);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.8),
+    inset 0 0 0 1px rgba(244, 218, 152, 0.35);
+}
+
+.maa-gold-mat::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(244, 218, 152, 0.48);
+  pointer-events: none;
+}
+
+.maa-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.035);
+}
+
+.scene3-text {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-gu);
+  font-weight: 500;
+  font-size: clamp(20px, 5vw, 27px);
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.85);
+}
+
+/* =========================================================
+   SCENE 4 — MADHADA MAGIC (FESTIVAL INVITATION)
+   ========================================================= */
+.scene4-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(98, 25, 34, 0.6) 0%, transparent 58%),
+    linear-gradient(180deg, #1b0509 0%, #2a0910 52%, #130306 100%);
+}
+
+.floral-edges {
+  position: absolute;
+  inset: 0;
+  z-index: 16;
+  pointer-events: none;
+}
+
+.floral-corner {
+  position: absolute;
+  top: 0;
+  width: 112px;
+  height: 112px;
+}
+
+.floral-tl {
+  left: 0;
+}
+
+.floral-tr {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.spare-petal {
+  position: absolute;
+  width: 10px;
+  height: 14px;
+  border-radius: 75% 15% 75% 25%;
+  opacity: 0.62;
+}
+
+.sp-1 {
+  top: 18%;
+  left: 14%;
+  background: #e39a38;
+  animation: gentlePetal 7s ease-in-out infinite;
+}
+
+.sp-2 {
+  top: 26%;
+  right: 12%;
+  background: #c74128;
+  animation: gentlePetal 8.5s ease-in-out 1.4s infinite;
+}
+
+.sp-3 {
+  bottom: 24%;
+  left: 18%;
+  background: #f5e6c8;
+  animation: gentlePetal 9s ease-in-out 0.6s infinite;
+}
+
+@keyframes gentlePetal {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(18px) translateX(8px) rotate(45deg);
+  }
+}
+
+.scene4-safe {
+  justify-content: center;
+  gap: 14px;
+}
+
+.scene4-arch-wrap {
+  position: relative;
+  width: min(86%, 326px);
+  aspect-ratio: 4 / 4.4;
+  border-radius: 180px 180px 14px 14px;
+  border: 2px solid var(--gold-antique);
+  overflow: hidden;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+  background: #1a060a;
+}
+
+.scene4-bij-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 26%;
+}
+
+.scene4-arch-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 58%, rgba(18, 4, 7, 0.72) 100%);
+}
+
+.scene4-devotees-strip {
+  width: min(86%, 326px);
+  height: 92px;
+  border: 1px solid rgba(207, 162, 82, 0.45);
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.scene4-devotees-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.scene4-text {
+  margin-top: 4px;
+  text-align: center;
+}
+
+.scene4-kicker {
+  display: block;
+  margin-bottom: 4px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  color: var(--gold-antique);
+}
+
+.scene4-text p {
+  margin: 0;
+  font-family: var(--font-gu);
+  font-size: clamp(20px, 4.8vw, 25px);
+  color: var(--gold-bright);
+}
+
+/* =========================================================
+   SCENE 5 — THE FINAL HERO MOMENT
+   ========================================================= */
+.scene5-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, #3f0e18 0%, #1a0509 54%, #090204 100%);
+}
+
+.scene5-safe {
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.scene5-emblem {
+  width: 108px;
+  height: 108px;
+  margin-bottom: 4px;
+}
+
+.hero-emblem-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.scene5-title-en {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  letter-spacing: 0.24em;
+  color: var(--gold-bright);
+}
+
+.scene5-title-en span {
+  font-size: clamp(16px, 3.8vw, 21px);
+  font-weight: 500;
+}
+
+.scene5-title-en strong {
+  font-size: clamp(26px, 6.2vw, 34px);
+  font-weight: 600;
+  color: var(--ivory);
+}
+
+.scene5-title-gu {
+  margin: 4px 0 2px;
+  font-family: var(--font-gu);
+  font-weight: 600;
+  font-size: clamp(32px, 7.6vw, 44px);
+  line-height: 1.35;
+  color: var(--gold-bright);
+  text-shadow: 0 4px 28px rgba(244, 218, 152, 0.24);
+}
+
+.scene5-subtitle {
+  margin: 0 0 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  color: var(--ivory-soft);
+}
+
+.experience-again-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--gold-bright);
+  background: linear-gradient(135deg, rgba(64, 15, 24, 0.92), rgba(23, 5, 9, 0.96));
+  color: var(--ivory);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+.experience-again-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold-antique));
+  color: #160408;
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .spare-petal {
+    animation: none !important;
+  }
+}

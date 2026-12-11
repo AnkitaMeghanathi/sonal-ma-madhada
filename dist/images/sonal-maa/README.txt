@@ -1,0 +1,1 @@
+Add an original, authorized photograph of Aai Shree Sonal Maa here as 01-original-sonal-maa-photo.jpg. Do not alter or AI-generate her likeness.
